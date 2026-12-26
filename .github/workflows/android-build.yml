@@ -5,7 +5,8 @@ on:
     inputs:
       nodejs_mobile_android_url:
         description: "Direct URL to the nodejs-mobile Android core ZIP (v18.20.4)"
-        required: true
+        required: false
+        default: "https://github.com/nodejs-mobile/nodejs-mobile/releases/download/v18.20.4/nodejs-mobile-v18.20.4-android.zip"
         type: string
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
           gradle-version: '8.9'
       - name: Download and install embedded Node.js Mobile core
         env:
-          CORE_URL: ${{ inputs.nodejs_mobile_android_url }}
+          CORE_URL: ${{ inputs.nodejs_mobile_android_url || 'https://github.com/nodejs-mobile/nodejs-mobile/releases/download/v18.20.4/nodejs-mobile-v18.20.4-android.zip' }}
         run: |
           set -euo pipefail
           mkdir -p app/libnode
