@@ -27,3 +27,6 @@ Imported bot code executes with the app's permissions. Only import code you trus
 - Test Baileys pairing-code login and reconnect.
 - Resolve Node 20/22/24 support and native npm dependency handling.
 - Test multi-bot operation on an ARM64 device.
+
+
+Cloud build workflow updated: Android NDK is installed via sdkmanager.
