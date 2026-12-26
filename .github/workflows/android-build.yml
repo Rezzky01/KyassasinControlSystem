@@ -24,9 +24,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - uses: android-actions/ndk@v3
-        with:
-          ndk-version: 26.1.10909125
+      - name: Install Android NDK
+        run: sdkmanager --install "ndk;26.1.10909125"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
