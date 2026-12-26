@@ -25,7 +25,10 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools, platforms;android-35, build-tools;35.0.0'
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
       - name: Install Android NDK
         run: sdkmanager --install "ndk;26.1.10909125"
       - uses: gradle/actions/setup-gradle@v4
