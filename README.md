@@ -30,3 +30,5 @@ Imported bot code executes with the app's permissions. Only import code you trus
 
 
 Cloud build workflow updated: Android NDK is installed via sdkmanager.
+
+SDK package setup corrected for the cloud runner.
