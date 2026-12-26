@@ -46,9 +46,11 @@ jobs:
           curl -fL "$CORE_URL" -o /tmp/node-core.zip
           mkdir -p /tmp/node-core
           unzip -q /tmp/node-core.zip -d /tmp/node-core
-          HEADER=$(find /tmp/node-core -type f -name node.h -printf '%h\\n' | head -1)
+          HEADER_FILE=$(find /tmp/node-core -type f -name node.h -print -quit)
+          test -n "$HEADER_FILE"
+          HEADER=$(dirname "$HEADER_FILE")
           LIB=$(find /tmp/node-core -type f -name libnode.so | head -1)
-          test -n "$HEADER" && test -n "$LIB"
+          test -n "$LIB"
           mkdir -p app/libnode/include/node app/libnode/bin/arm64-v8a
           cp -a "$HEADER"/. app/libnode/include/node/
           cp "$LIB" app/libnode/bin/arm64-v8a/libnode.so
